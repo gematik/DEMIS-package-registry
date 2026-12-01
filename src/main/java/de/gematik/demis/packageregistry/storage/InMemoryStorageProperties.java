@@ -31,4 +31,4 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "in-memory-cache")
-public record InMemoryStorageWithTtlAdapterProperties(Duration ttlAfterUse, String cleanerCron) {}
+public record InMemoryStorageProperties(Duration ttlAfterUse, String cleanerCron) {}

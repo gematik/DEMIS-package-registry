@@ -29,7 +29,7 @@ package de.gematik.demis.packageregistry;
 
 import de.gematik.demis.packageregistry.core.InitialPackageProperties;
 import de.gematik.demis.packageregistry.retriever.RetrieverProperties;
-import de.gematik.demis.packageregistry.storage.InMemoryStorageWithTtlAdapterProperties;
+import de.gematik.demis.packageregistry.storage.InMemoryStorageProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -44,7 +44,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
   InitialPackageProperties.class,
   RetrieverProperties.class,
   FeatureFlags.class,
-  InMemoryStorageWithTtlAdapterProperties.class
+  InMemoryStorageProperties.class
 })
 @EnableAsync
 public class PackageRegistryApplication {

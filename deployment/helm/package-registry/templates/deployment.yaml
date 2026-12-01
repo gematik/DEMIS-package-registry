@@ -2,7 +2,6 @@
 {{- $dockerRepository := .Values.required.image.repository | required ".Values.required.image.repository is required." -}}
 {{- $dockerImage := .Values.required.image.name | required ".Values.required.image.name is required." -}}
 {{- $dockerTag := .Values.required.image.tag | default .Chart.AppVersion -}}
-{{- $customEnvVars := .Values.customEnvVars -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -58,8 +57,6 @@ spec:
           {{- /* Pull always an image if is tagged as "latest" */}}
           imagePullPolicy: {{ $.Values.imagePullPolicy }}
           {{- /* If entrypoint and parameters are both defined, configure them */ -}}
-          {{- if .Values.application.entrypoint }}
-          {{- if .Values.application.parameters }}
           {{- with .Values.application.entrypoint }}
           command:
             {{- toYaml . | nindent 12 }}
@@ -68,34 +65,10 @@ spec:
           args:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- end }}
-          {{- end }}
+
           # Set the Environment Variables for the container
           env:
-            - name: "JAVA_TOOL_OPTIONS"
-              value: "-Duser.home=/tmp {{ if .Values.debug.enable }} -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:9000{{ end }}"
-            {{- if eq .Values.customEnvVars.SOURCE_REGISTRY_TYPE "GCP_WITH_JSON_KEYFILE" }}
-            - name: "GCP_SA_KEYFILE_PATH"
-              value: "{{ .Values.gcp.mountPath }}/{{ .Values.gcp.keyFileName }}"
-            {{- end }}
-            # Generate the environment variables required for initial retrieval packages
-            {{- range $i, $pkg := .Values.initialRetrieval.packages }}
-            - name: INITIAL_RETRIEVAL_PACKAGES_{{ $i }}_NAME
-              value: {{ $pkg.name | quote }}
-            {{- range $j, $ver := $pkg.versions }}
-            - name: INITIAL_RETRIEVAL_PACKAGES_{{ $i }}_VERSIONS_{{ $j }}
-              value: {{ $ver | quote }}
-              {{- end }}
-            {{- end }}
-            - name: "TZ"
-              value: "Europe/Berlin"
-            {{- if $customEnvVars }}
-            # Custom Environment Variables
-            {{- range $_, $key := keys $customEnvVars | sortAlpha }}
-            - name: {{ $key | quote }}
-              value: {{ get $customEnvVars $key | quote }}
-            {{- end }}
-            {{- end }}
+            {{- include "package-registry.env" . | nindent 12 }}
           # Mount Volumes in container
           volumeMounts:
             {{- if eq .Values.customEnvVars.SOURCE_REGISTRY_TYPE "GCP_WITH_JSON_KEYFILE" }}
