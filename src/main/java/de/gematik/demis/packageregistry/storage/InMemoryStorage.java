@@ -41,20 +41,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 @Service
-@ConditionalOnProperty(name = "feature.flag.pr-pkg-ttl", havingValue = "true")
 @EnableScheduling
 @RequiredArgsConstructor
 @Slf4j
-public class InMemoryStorageWithTtlAdapter implements PackageStoragePort {
+public class InMemoryStorage implements PackageStoragePort {
 
   private final Map<PackageKey, CacheEntry> cache = new ConcurrentHashMap<>();
-  private final InMemoryStorageWithTtlAdapterProperties properties;
+  private final InMemoryStorageProperties properties;
 
   @Override
   public Optional<FhirPackage> getPackage(PackageKey packageKey) {
@@ -120,7 +118,7 @@ public class InMemoryStorageWithTtlAdapter implements PackageStoragePort {
       return timestamp.isAfter(expiry);
     }
 
-    void refreshExpiry(InMemoryStorageWithTtlAdapterProperties properties) {
+    void refreshExpiry(InMemoryStorageProperties properties) {
       this.expiry = Instant.now().plusSeconds(properties.ttlAfterUse().toSeconds());
     }
   }

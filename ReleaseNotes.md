@@ -1,6 +1,17 @@
 <div style="text-align:right"><img src="https://raw.githubusercontent.com/gematik/gematik.github.io/master/Gematik_Logo_Flag_With_Background.png" width="250" height="47" alt="gematik GmbH Logo"/> <br/> </div> <br/> 
 
 # Release notes
+## Release 1.3.0
+- optimized custom environment variables handling in helm chart
+- updated docker base image to gematik1/osadl-alpine-openjdk25-jre:1.1.4
+- upgraded to Spring Boot 4
+- arranged jvm options and resource limits
+- fixed handling of falsy custom environment variables (false, 0) in helm chart
+- added VEX documents to repository
+- removed FEATURE_FLAG_PR_PKG_TTL
+- Updated minor/patch versions of dependencies
+- switched to jackson 3
+
 ## Release 1.2.0
 - implemented time to live after last use for packages in RAM behind FEATURE_FLAG_PR_PKG_TTL
 - added additional logging for errors while loading packages

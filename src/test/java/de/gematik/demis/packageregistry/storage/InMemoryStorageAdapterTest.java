@@ -40,14 +40,14 @@ import org.awaitility.Awaitility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class InMemoryStorageAdapterWithTtlTest {
-  private InMemoryStorageWithTtlAdapter adapter;
+class InMemoryStorageAdapterTest {
+  private InMemoryStorage adapter;
   private final String cron = System.getProperty("in-memory-cache.cleaner-cron", "* * 23 * * *");
 
   @BeforeEach
   void setUp() {
-    final var properties = new InMemoryStorageWithTtlAdapterProperties(Duration.ofSeconds(2), cron);
-    adapter = new InMemoryStorageWithTtlAdapter(properties);
+    final var properties = new InMemoryStorageProperties(Duration.ofSeconds(2), cron);
+    adapter = new InMemoryStorage(properties);
   }
 
   @Test

@@ -92,3 +92,42 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Environment Variables
+*/}}
+{{- define "package-registry.env" -}}
+{{- $envs := dict -}}
+{{- $envs = set $envs "GCP_SA_KEYFILE_PATH" (printf "%s/%s" .Values.gcp.mountPath .Values.gcp.keyFileName) }}
+{{- range $i, $pkg := .Values.initialRetrieval.packages -}}
+{{- $envs = set $envs (printf "INITIAL_RETRIEVAL_PACKAGES_%d_NAME" $i) $pkg.name }}
+{{- range $j, $ver := $pkg.versions -}}
+{{- $envs = set $envs (printf "INITIAL_RETRIEVAL_PACKAGES_%d_VERSIONS_%d" $i $j) $ver }}
+{{- end -}}
+{{- end -}}
+{{- if .Values.customEnvVars -}}
+{{- if eq .Values.customEnvVars.SOURCE_REGISTRY_TYPE "GCP_WITH_JSON_KEYFILE" -}}
+{{- $envs = set $envs "GCP_SA_KEYFILE_PATH" (printf "%s/%s" .Values.gcp.mountPath .Values.gcp.keyFileName) }}
+{{- end -}}
+{{- range $key, $value := .Values.customEnvVars -}}
+{{- if not (kindIs "invalid" $value) -}}
+{{- $envs = set $envs $key $value }}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- if .Values.debug.enable -}}
+{{- $toolOptions := printf "%s %s" (get $envs "JAVA_TOOL_OPTIONS") .Values.debug.params | trim -}}
+{{- $envs = set $envs "JAVA_TOOL_OPTIONS" $toolOptions -}}
+{{- end -}}
+{{- range $i, $key := keys $envs | sortAlpha -}}
+{{- if $i }}
+{{ end -}}
+{{- $v := get $envs $key -}}
+- name: {{ $key | quote }}
+{{- if kindIs "string" $v }}
+  value: {{ tpl $v $ | quote }}
+{{- else }}
+  value: {{ $v | quote }}
+{{- end }}
+{{- end -}}
+{{- end -}}

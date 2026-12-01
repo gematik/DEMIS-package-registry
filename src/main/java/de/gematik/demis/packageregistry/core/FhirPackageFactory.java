@@ -27,9 +27,6 @@ package de.gematik.demis.packageregistry.core;
  * #L%
  */
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.gematik.demis.packageregistry.domain.FhirPackage;
 import de.gematik.demis.packageregistry.domain.PackageKey;
 import java.io.ByteArrayInputStream;
@@ -42,6 +39,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 @Slf4j

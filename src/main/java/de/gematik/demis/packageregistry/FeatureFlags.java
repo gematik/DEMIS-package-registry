@@ -34,7 +34,4 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @Data
 @Builder
 @ConfigurationProperties(prefix = "feature.flag")
-public class FeatureFlags {
-
-  private boolean prPkgTtl;
-}
+public class FeatureFlags {}
